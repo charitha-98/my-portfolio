@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "./globals.css";
 
 const SITE_URL = "https://charitha-eranga-my-portfolio.vercel.app";
 
@@ -26,9 +27,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: [
-      { url: "/icon.svg?v=2", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/icon.svg?v=2", type: "image/svg+xml" }],
     shortcut: "/icon.svg?v=2",
     apple: "/icon.svg?v=2",
   },
@@ -52,3 +51,20 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml" />
+      </head>
+      <body className="bg-[#050711] text-slate-100 antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}
