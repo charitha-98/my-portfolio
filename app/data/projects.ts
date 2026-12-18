@@ -1,4 +1,4 @@
-export type ProjectCategory = "All" | "AI & RAG" | "Mobile" | "Systems Security";
+export type ProjectCategory = "All" | "AI & RAG" | "Mobile" | "Systems Security" | "AI & Security";
 
 export interface ProjectItem {
   id: string;
@@ -43,7 +43,7 @@ export const PROJECTS: ProjectItem[] = [
       "Persistent SQLite3 storage across sessions",
     ],
     techStack: ["Python 3", "Llama 3.3-70B", "Groq API", "Gradio", "SQLite3"],
-    githubUrl: GITHUB_REPOS_URL,
+    githubUrl: "https://github.com/charitha-98/AI-Finance-Assistant",
   },
   {
     id: "meal-planner-app",
@@ -57,7 +57,7 @@ export const PROJECTS: ProjectItem[] = [
       "Favorites, Dark/Light mode, REST/JSON data, Shared Preferences & SQLite",
     ],
     techStack: ["Flutter v3.x", "Dart", "Provider", "SQLite", "REST API"],
-    githubUrl: GITHUB_REPOS_URL,
+    githubUrl: "https://github.com/charitha-98/Meal-Planner-App",
   },
   {
     id: "data-exfiltration-monitor",
@@ -72,7 +72,7 @@ export const PROJECTS: ProjectItem[] = [
       "SIEM-ready single-line forensic logs & NSSM Windows Service support",
     ],
     techStack: ["Pure C", "Win32 API", "MinGW-w64", "TCP Forensics", "NSSM"],
-    githubUrl: GITHUB_REPOS_URL,
+    githubUrl: "https://github.com/charitha-98/win32-network-activity-monitor",
   },
   {
     id: "anti-ransomware-blocker",
@@ -86,6 +86,27 @@ export const PROJECTS: ProjectItem[] = [
       "Includes benign XOR ransomware_simulator.exe PoC for live verification",
     ],
     techStack: ["Pure C", "Behavioral Analysis", "Win32 API", "GCC / MinGW-w64"],
-    githubUrl: GITHUB_REPOS_URL,
+    githubUrl: "https://github.com/charitha-98/windows-ransomware-behavioral-blocker",
+  },
+  {
+    id: "llm-redteam-playground",
+  title: "LLM Red-Teaming & Guardrails Playground",
+  category: "AI & Security",
+  summary:
+    "Side-by-side AI security sandbox comparing a vulnerable assistant against a 3-layer guardrailed pipeline with live homoglyph, Base64, URL-encoding, and Markdown exfiltration telemetry.",
+  techStack: [
+    "Next.js 16.5",
+    "Turbopack",
+    "TypeScript",
+    "Gemini 2.5 Flash",
+    "node:test",
+  ],
+  highlights: [
+    "3-layer defense: input sanitization, XML delimiter isolation, and output canary scanning",
+    "4-level API hardening (400, 413, 415, 429) with Retry-After cooldown UI",
+    "Single-source-of-truth presets in lib/attacks.ts with 11/11 guardrail unit tests",
+  ],
+  githubUrl: "https://github.com/charitha-98/llm-redteam-playground",
+  
   },
 ];
