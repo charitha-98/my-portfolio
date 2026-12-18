@@ -25,6 +25,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+    ],
+    shortcut: "/icon.svg?v=2",
+    apple: "/icon.svg?v=2",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -43,12 +50,5 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-  },
-  icons: {
-    icon: [
-      { url: "/icon.svg?v=2", type: "image/svg+xml" },
-    ],
-    shortcut: "/icon.svg?v=2",
-    apple: "/icon.svg?v=2",
   },
 };
