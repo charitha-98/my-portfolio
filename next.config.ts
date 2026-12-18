@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     "192.168.*.*",
   ],
   cacheComponents: true,
-  partialPrefetching: true,
+  
   turbopack: {
     rules: {
       "*.css": {
