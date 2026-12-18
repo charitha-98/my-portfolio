@@ -1,36 +1,47 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const SITE_URL = "https://charitha-eranga-my-portfolio.vercel.app";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata = {
-  title: "Charitha | Web, Mobile & AI Developer",
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Charitha Eranga | Full-Stack, AI/ML & Systems Developer",
+    template: "%s | Charitha Eranga",
+  },
   description:
-    "Portfolio of Charitha — Full-Stack Next.js, Flutter, RAG/AI systems, and Windows C security builds.",
+    "Cyber-Dark engineering portfolio of Charitha Eranga — 3 years at SeekersCloud, academics from UoC, UCSC & SITC, and projects across Next.js, RAG/AI, Flutter, and systems security.",
+  keywords: [
+    "Charitha Eranga",
+    "Next.js",
+    "TypeScript",
+    "AI/ML",
+    "RAG",
+    "Full-Stack Developer",
+    "Flutter",
+    "Sri Lanka",
+  ],
+  authors: [{ name: "Charitha Eranga", url: SITE_URL }],
+  creator: "Charitha Eranga",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: "Charitha Eranga Portfolio",
+    title: "Charitha Eranga | Full-Stack, AI/ML & Systems Developer",
+    description:
+      "Production Next.js apps, guardrailed RAG pipelines, AI/ML credentials (CAIEP, CMLE), and systems engineering notes.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Charitha Eranga | Full-Stack, AI/ML & Systems Developer",
+    description:
+      "Production Next.js apps, guardrailed RAG pipelines, AI/ML credentials, and systems engineering notes.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
-
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-[#050711] text-slate-100`}
-      >
-        {children}
-      </body>
-    </html>
-  );
-}
