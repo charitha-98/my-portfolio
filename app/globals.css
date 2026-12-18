@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+html {
+  color-scheme: dark;
+}
+
+/* Cyber Neon Ambient Background */
+.bg-cyber-mesh {
+  background-color: #050711;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.16), transparent 36%),
+    radial-gradient(circle at 86% 78%, rgba(139, 92, 246, 0.18), transparent 40%),
+    radial-gradient(circle at 72% 28%, rgba(6, 182, 212, 0.10), transparent 35%);
+}
+
+/* Glowing Conic / Gradient Ring around Avatar */
+.cyber-avatar-ring {
+  background: conic-gradient(
+    from 140deg,
+    #10b981,
+    #06b6d4,
+    #8b5cf6,
+    #ec4899,
+    #10b981
+  );
+  box-shadow:
+    0 0 35px rgba(16, 185, 129, 0.25),
+    0 0 65px rgba(139, 92, 246, 0.25);
+}
+
+/* Primary Cyber CTA Gradient */
+.btn-cyber-primary {
+  background: linear-gradient(90deg, #10b981 0%, #3b82f6 52%, #8b5cf6 100%);
+  box-shadow: 0 8px 28px -6px rgba(59, 130, 246, 0.45);
+}
+
+.btn-cyber-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Slow Ambient Aurora Drift */
+@keyframes auroraFloatA {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(45px, -30px, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraFloatB {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-50px, 35px, 0) scale(1.06);
+  }
+}
+
+.aurora-orb-emerald {
+  animation: auroraFloatA 14s ease-in-out infinite;
+}
+
+.aurora-orb-violet {
+  animation: auroraFloatB 18s ease-in-out infinite;
+}
+
+/* Edge-to-Edge Left-to-Right Tech Logos Marquee */
+@keyframes techMarqueeLeftToRight {
+  0% {
+    transform: translate3d(-25%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.tech-marquee-track {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: max-content;
+  will-change: transform;
+  animation: techMarqueeLeftToRight 22s linear infinite;
+}
+
+.tech-marquee-wrap:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Processor Bus Current Flow */
+@keyframes processorDashFlow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes processorCorePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.processor-trace-signal {
+  stroke-dasharray: 7 11;
+  animation: processorDashFlow 1.5s linear infinite;
+}
+
+.processor-trace-signal-slow {
+  stroke-dasharray: 6 14;
+  animation: processorDashFlow 2.3s linear infinite;
+}
+
+.processor-core-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: processorCorePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hero-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.75rem;
+  animation: hero-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none;
+  }
+}
+
