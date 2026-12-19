@@ -13,6 +13,7 @@ const CATEGORIES: ProjectCategory[] = [
   "AI & RAG",
   "Mobile",
   "Systems Security",
+  "AI & Security"
 ];
 
 function CategoryIcon({ category }: { category: ProjectItem["category"] }) {
