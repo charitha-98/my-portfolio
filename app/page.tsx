@@ -16,6 +16,7 @@ import { CertificationsSection } from "./components/certifications-section";
 import { ArticlesSection } from "./components/articles-section";
 import{HeroStackStrip} from "./components/hero-stack-strip";
 import{ContactSection} from "./components/contact-section";
+import Image from "next/image";
 
 
 
@@ -240,9 +241,21 @@ export default function HomePage() {
           </div>
 
           {/* Right Glowing Circular Avatar */}
-          <div className="flex justify-center lg:justify-end">
-            <CyberAvatar />
-          </div>
+          <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px]">
+  {/* Subtle background glow matching the frame */}
+  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-cyan-500/30 via-transparent to-emerald-500/30 blur-lg" />
+
+  <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#050711] shadow-2xl">
+    <Image
+      src="/hero-portrait.png"
+      alt="Charitha portrait"
+      width={760}
+      height={1013}
+      priority
+      className="h-auto w-full object-cover"
+    />
+  </div>
+</div>
         </section>
 
         {/* About Me Section */}
