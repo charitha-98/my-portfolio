@@ -9,7 +9,7 @@ interface CvDownloadButtonProps {
 }
 
 export function CvDownloadButton({
-  cvPath = "/cv.pdf",
+  cvPath = "/Charitha Eranga - CV.pdf",
   variant = "secondary",
 }: CvDownloadButtonProps) {
   const [fallbackOpen, setFallbackOpen] = useState(false);
