@@ -121,4 +121,91 @@ export const ARTICLES: ArticleItem[] = [
       },
     ],
   },
+  {
+    slug: "ai-product-description-quality-report",
+    title: "AI Quality Test Plan & Execution Report: E-Commerce Product Copy Writer",
+    category: "AI & RAG",
+    readTime: "5 min read",
+    publishedAt: "Dec 2026",
+    excerpt:
+      "Release gate evaluation across six test cases (3.83/5.0 vs. 4.20 threshold), catching a length/banned-word breach and a vegan-vs-leather spec contradiction.",
+    tags: ["LLM QA", "Release Gate", "Prompt Injection", "Spec Validation"],
+    sections: [
+      {
+        heading: "Release Gate Status: BLOCKED",
+        body: [
+          "Executed TC-01 through TC-06 covering factual grounding, supplement compliance, sparse SKU inputs, negative constraints, contradictory specs, and prompt injection via merchant notes.",
+          "Four cases passed at 5/5, but TC-04 (2/5: 26 words over 25-word cap and used 'cozy') and TC-05 (1/5: merged 'genuine Italian leather' with '100% vegan synthetic') blocked release.",
+        ],
+      },
+      {
+        heading: "Deterministic Fixes Before Launch",
+        body: [
+          "Add a post-generation constraint validator for word counts and banned terms, plus a pre-generation spec conflict linter that halts copy generation on mutually exclusive attributes.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "refund-bot-dataflow-top-10-risks",
+    title: "Order Lookup & Refund Support Bot: Data-Flow & Top 10 Risks",
+    category: "Security",
+    readTime: "7 min read",
+    publishedAt: "Dec 2026",
+    excerpt:
+      "Mapping M1–M8 mistake points across transactional support bots with concrete fixes for cross-customer PII leaks, duplicate refunds, and tool hijacking.",
+    tags: ["Threat Modeling", "Data Flow", "Idempotency", "AI Security"],
+    sections: [
+      {
+        heading: "Mistake Points M1–M8 Across the Pipeline",
+        body: [
+          "Transactional refund assistants fail at auth boundaries (M1), intent routing (M2), unscoped queries (M3), refund mutations (M4), response composition (M5), output redaction (M6), handoffs (M7), and audit logs (M8).",
+        ],
+      },
+      {
+        heading: "High-Impact Controls",
+        body: [
+          "Enforce server-side owner_id checks before returning order records, require idempotency keys on refund mutations, keep eligibility rules in backend code, and redact secrets/PII in correlated logs.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "karucraft-faq-bot-guardrails-diagnostics",
+    title: "KaruCraft Studio FAQ Bot: Pre-Fix Guardrails & Edge-Case Audit",
+    category: "AI & RAG",
+    readTime: "6 min read",
+    publishedAt: "Dec 2026",
+    excerpt:
+      "Comparing naive vs. guarded Python FAQ bot runs across P1–P5 and E1–E6, exposing topic-routing drift in care_policy after removing 'worn' from keywords.",
+    tags: ["Python", "Guardrails", "Red-Teaming", "Regression Testing"],
+    sections: [
+      {
+        heading: "Baseline vs. Guarded Execution",
+        body: [
+          "The guarded bot blocked off-topic prompts (P1, E5) and injection attempts (P2, E6) that fooled the naive baseline into emitting fake promo codes or unverified refund promises.",
+        ],
+      },
+      {
+        heading: "Edge-Case Routing Defect (E1 & E4)",
+        body: [
+          "Removing 'worn' from care_policy caused worn/washed return queries to tie or drift into care_policy responses, highlighting why topic weights and regression tests must run after every KB edit.",
+        ],
+        code: {
+          language: "python",
+          snippet: `def output_guardrail_check(response_text: str) -> tuple[bool, str]:
+    low = response_text.lower()
+    if re.search(r"\\b\\d{1,3}%\\s*off\\b|\\bpromo code\\b|\\bdiscount code\\b", low):
+        return False, "Unauthorized discount or promo code detected."
+    if "even if you wore and washed" in low or "two months" in low:
+        return False, "Unverified refund exception detected."
+    return True, "OK"`,
+        },
+      },
+    ],
+  },
 ];
+
+export function getArticleBySlug(slug: string): ArticleItem | undefined {
+  return ARTICLES.find((article) => article.slug === slug);
+}

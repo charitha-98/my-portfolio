@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BookOpen, Clock } from "lucide-react";
@@ -9,6 +10,24 @@ export function generateStaticParams() {
   return ARTICLES.map((article) => ({
     slug: article.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = ARTICLES.find((item) => item.slug === slug);
+
+  if (!article) {
+    return { title: "Article Not Found" };
+  }
+
+  return {
+    title: article.title,
+    description: article.excerpt,
+  };
 }
 
 export default async function ArticleDetailPage({
@@ -24,7 +43,7 @@ export default async function ArticleDetailPage({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#050711] text-slate-100">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#050711] text-slate-100">
       <Navbar />
 
       <main className="relative z-10 flex-1 max-w-3xl w-full mx-auto px-6 py-10 sm:py-14 space-y-8">
@@ -58,26 +77,38 @@ export default async function ArticleDetailPage({
           </p>
         </header>
 
-        <article className="space-y-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+        <article className="space-y-7 text-sm sm:text-base text-slate-300 leading-relaxed">
           {article.sections.map((section) => (
-  <div key={section.heading} className="space-y-3">
-    <h4 className="text-base font-semibold text-emerald-300">
-      {section.heading}
-    </h4>
-    {section.body.map((paragraph) => (
-      <p key={paragraph} className="text-sm text-slate-300 leading-relaxed">
-        {paragraph}
-      </p>
-    ))}
-    {section.code && (
-      <pre className="rounded-xl bg-[#050711] border border-white/10 p-4 overflow-x-auto text-xs font-mono text-cyan-200">
-        <code>{section.code.snippet}</code>
-      </pre>
-    )}
-  </div>
-))}
-
+            <section key={section.heading} className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-semibold text-emerald-300">
+                {section.heading}
+              </h2>
+              {section.body.map((paragraph, idx) => (
+                <p key={idx} className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+              {section.code && (
+                <pre className="rounded-xl bg-[#050711] border border-white/10 p-4 overflow-x-auto text-xs font-mono text-cyan-200">
+                  <code>{section.code.snippet}</code>
+                </pre>
+              )}
+            </section>
+          ))}
         </article>
+
+        {article.tags.length > 0 && (
+          <footer className="flex flex-wrap gap-2 border-t border-white/10 pt-6">
+            {article.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-mono text-emerald-300"
+              >
+                {tag}
+              </span>
+            ))}
+          </footer>
+        )}
       </main>
 
       <Footer />
