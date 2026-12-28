@@ -1,7 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const SITE_URL = "https://charitha-eranga-my-portfolio.vercel.app";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -58,11 +64,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml" />
-      </head>
-      <body className="bg-[#050711] text-slate-100 antialiased">
+    <html lang="en" className="overflow-x-clip">
+      <body className="min-h-screen w-full overflow-x-clip bg-[#050711] text-slate-100 antialiased">
         {children}
       </body>
     </html>

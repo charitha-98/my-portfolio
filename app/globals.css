@@ -2,6 +2,12 @@
 
 html {
   color-scheme: dark;
+  overflow-x: clip;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* Cyber Neon Ambient Background */
@@ -45,7 +51,7 @@ html {
     transform: translate3d(0px, 0px, 0) scale(1);
   }
   50% {
-    transform: translate3d(45px, -30px, 0) scale(1.08);
+    transform: translate3d(24px, -18px, 0) scale(1.05);
   }
 }
 
@@ -55,7 +61,7 @@ html {
     transform: translate3d(0px, 0px, 0) scale(1);
   }
   50% {
-    transform: translate3d(-50px, 35px, 0) scale(1.06);
+    transform: translate3d(-24px, 18px, 0) scale(1.05);
   }
 }
 
@@ -70,17 +76,25 @@ html {
 /* Edge-to-Edge Left-to-Right Tech Logos Marquee */
 @keyframes techMarqueeLeftToRight {
   0% {
-    transform: translate3d(-25%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
   100% {
     transform: translate3d(0%, 0, 0);
   }
 }
 
+.tech-marquee-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  contain: layout paint;
+}
+
 .tech-marquee-track {
   display: inline-flex;
   flex-wrap: nowrap;
   align-items: center;
+  width: max-content;
   min-width: max-content;
   will-change: transform;
   animation: techMarqueeLeftToRight 22s linear infinite;
@@ -137,6 +151,13 @@ html {
   }
 }
 
+.hero-marquee-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  contain: layout paint;
+}
+
 .hero-marquee-track {
   display: flex;
   width: max-content;
@@ -152,8 +173,10 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-marquee-track {
+  .tech-marquee-track,
+  .hero-marquee-track,
+  .aurora-orb-emerald,
+  .aurora-orb-violet {
     animation: none;
   }
 }
-
